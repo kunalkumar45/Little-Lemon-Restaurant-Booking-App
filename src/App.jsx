@@ -37,12 +37,15 @@ export default function App() {
 
   return (
     <>
+      <a className="skip-link" href="#main-content">
+        Skip to main content
+      </a>
       <Header />
-      <main id="home">
-        <section className="hero">
+      <main id="main-content">
+        <section className="hero" id="home" aria-labelledby="hero-title">
           <div className="hero-content">
             <p className="eyebrow">CHICAGO · MEDITERRANEAN KITCHEN</p>
-            <h1>Little Lemon</h1>
+            <h1 id="hero-title">Little Lemon</h1>
             <h2>
               A little zest.
               <br />A lot of flavor.
@@ -170,10 +173,14 @@ export default function App() {
           </div>
         </section>
 
-        <section className="about-strip" id="about">
+        <section
+          className="about-strip"
+          id="about"
+          aria-labelledby="about-heading"
+        >
           <div>
             <p className="eyebrow">OUR LITTLE STORY</p>
-            <h2>
+            <h2 id="about-heading">
               Good ingredients.
               <br />
               Great memories.

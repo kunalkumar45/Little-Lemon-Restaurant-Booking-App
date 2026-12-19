@@ -1,5 +1,3 @@
-// The course's Little Lemon API exposes fetchAPI(date) and submitAPI(formData).
-// These local implementations keep the project fully usable without external credentials.
 const openingTimes = [
   "17:00",
   "17:30",

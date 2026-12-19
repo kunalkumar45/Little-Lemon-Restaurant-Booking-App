@@ -30,12 +30,17 @@ export default function BookingForm({
   const times = useMemo(() => availableTimes, [availableTimes]);
 
   function update(field, value) {
-    setForm((current) => ({ ...current, [field]: value }));
-    setErrors((current) => ({ ...current, [field]: "" }));
-    if (field === "date") {
-      onDateChange(value);
-      setForm((current) => ({ ...current, date: value, time: "" }));
-    }
+    setForm((current) =>
+      field === "date"
+        ? { ...current, date: value, time: "" }
+        : { ...current, [field]: value },
+    );
+    setErrors((current) => ({
+      ...current,
+      [field]: "",
+      ...(field === "date" ? { time: "" } : {}),
+    }));
+    if (field === "date") onDateChange(value);
   }
 
   function validate() {
